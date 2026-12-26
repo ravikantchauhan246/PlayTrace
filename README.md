@@ -1,35 +1,28 @@
 # PlayTrace
 
-A small Windows tray app for tracking CPU and NVIDIA GPU performance while gaming. Press **Ctrl + Shift + F8** when a game stutters, then jump to that moment in an offline report after the session.
+Mark a stutter while you play, then see what your CPU and NVIDIA GPU were doing at that moment. PlayTrace runs in the Windows tray and saves an interactive report you can open offline.
 
-**Maintainer** · Ravikant Chauhan
+**[Download for Windows x64](https://github.com/ravikantchauhan246/PlayTrace/releases/latest/download/PlayTrace-win-x64.zip)** · [Release notes and checksums](https://github.com/ravikantchauhan246/PlayTrace/releases/latest) · [Report a bug](https://github.com/ravikantchauhan246/PlayTrace/issues/new)
 
-**Platform** · Windows 10/11 x64 · C++17 · Win32
+## Get started
+
+1. Download **PlayTrace-win-x64.zip** and extract the folder.
+2. Open `PlayTrace.exe`. The portable app runs as a regular user without an installer.
+3. Click **Start session**, minimize to the tray and play. Press **Ctrl + Shift + F8** when you feel a hitch.
+4. Open PlayTrace from the tray. Choose **Stop & save** and **Report**, then select a marker to inspect the readings around it.
+
+**Requirements** · Windows 10 or 11 x64. GPU readings require an NVIDIA driver with NVML support. CPU temperature is optional and requires a compatible GPU-Z sensor. The current executable is unsigned.
 
 ![PlayTrace dashboard showing the CPU and GPU utilization timeline with a gold marker](docs/dashboard.png)
 
 *Dashboard preview with simulated readings.*
 
-## Build from source
+## Recording tips
 
-Install Visual Studio 2022 or its Build Tools with the **Desktop development with C++** workload, MSVC x64 tools and a Windows SDK. Open PowerShell at the project root and run
-
-```powershell
-.\source\build.cmd
-.\PlayTrace.exe
-```
-
-The build script locates Visual Studio, compiles the resources and writes a standalone executable to the project root. Close the app before rebuilding. The NVIDIA driver supplies NVML at runtime. You can compile without an NVIDIA SDK.
-
-## Record a session
-
-1. Choose **1 sec** for short dips, **2 sec** for everyday recording, or **5 sec** to sample less often.
-2. Click **Start session** and minimize the window to the notification area.
-3. Press **Ctrl + Shift + F8** when you notice a hitch. If another app has claimed that shortcut, right-click the tray icon and choose **Mark stutter**.
-4. Click the tray icon to restore the window. Choose **Stop & save**, then **Report**.
-5. Select a marker under **Moments to review** to inspect CPU and GPU readings around it. Use **Folder** to revisit older sessions.
-
-Closing the window ends the session and exits. Multiple markers between readings share the first timestamp. The first sample arrives after one interval.
+- Choose **1 sec** for short dips, **2 sec** for general recording or **5 sec** for fewer wake-ups.
+- If another app uses the shortcut, right-click the tray icon and choose **Mark stutter**.
+- Use **Folder** to revisit older sessions. Closing the window saves the current session and exits.
+- Multiple marker presses between readings share the first timestamp. The first sample arrives after one interval.
 
 ## What the readings mean
 
@@ -52,6 +45,17 @@ Each session creates a timestamped CSV and a self-contained HTML report under `%
 The app runs in user mode at below-normal priority and uses existing drivers. It installs no kernel driver, injects no code into games and changes no power limits. The live chart keeps up to 120 readings in memory. CSV writes are buffered for roughly ten seconds and flushed on a marker's next sample. An interrupted capture may leave only a CSV.
 
 Polling a laptop GPU can keep it awake. Stop recording when you finish playing.
+
+## Build from source
+
+Install Visual Studio 2022 or its Build Tools with the **Desktop development with C++** workload, MSVC x64 tools and a Windows SDK. Open PowerShell at the project root and run
+
+```powershell
+.\source\build.cmd
+.\PlayTrace.exe
+```
+
+The build script locates Visual Studio, compiles the resources and writes a standalone executable to the project root. Close the app before rebuilding. The NVIDIA driver supplies NVML at runtime. You can compile without an NVIDIA SDK.
 
 ## Tests
 
@@ -81,3 +85,10 @@ sensors-test.exe
 | [PlayTrace.rc](source/PlayTrace.rc) and [playtrace.ico](source/playtrace.ico) | Windows version information and application icon |
 | [build.cmd](source/build.cmd) | MSVC build script |
 | [tests](tests/) | Sensor checks and end-to-end recording test |
+
+## Feedback
+
+[Open an issue](https://github.com/ravikantchauhan246/PlayTrace/issues/new) with your PlayTrace version, Windows version, GPU model, NVIDIA driver version and steps to reproduce the issue. Check any logs for timestamps or other details you prefer to keep private before posting them.
+
+Maintained by [Ravikant Chauhan](https://github.com/ravikantchauhan246).
+

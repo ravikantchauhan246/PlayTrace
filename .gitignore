@@ -1,0 +1,29 @@
+# Visual Studio and MSVC
+.vs/
+.vscode/
+*.suo
+*.user
+*.obj
+*.res
+*.pdb
+*.exe
+*.ilk
+*.log
+*.tlog
+*.ipch
+*.slnx.user
+Debug/
+Release/
+x64/
+build/
+out/
+
+# Local captures, generated reports and packages
+Sessions/
+*.csv
+PlayTrace-*.html
+test-*.html
+*.zip
+Thumbs.db
+Desktop.ini
+.DS_Store
